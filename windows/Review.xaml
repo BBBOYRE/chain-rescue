@@ -1,0 +1,77 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        Title="接龙急救站" Width="464" Height="460" MinWidth="384" MinHeight="360"
+        WindowStartupLocation="CenterScreen" Background="#F6F7FC"
+        FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#22253C"
+        Topmost="True">
+  <Window.Resources>
+    <Style TargetType="RadioButton">
+      <Setter Property="Margin" Value="0,2"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border Name="Row" CornerRadius="7" BorderThickness="1" BorderBrush="Transparent"
+                    Padding="10,7" Background="#F7F8FC">
+              <DockPanel>
+                <Grid Width="15" Height="15" Margin="0,0,10,0">
+                  <Ellipse Name="Ring" Stroke="#A3A9BD" StrokeThickness="1.4"/>
+                  <Ellipse Name="Dot" Margin="3.5" Fill="Transparent"/>
+                </Grid>
+                <ContentPresenter VerticalAlignment="Center"/>
+              </DockPanel>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="#F0EEFF"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="#EFEDFF"/>
+                <Setter TargetName="Row" Property="BorderBrush" Value="#ACA4FF"/>
+                <Setter TargetName="Ring" Property="Stroke" Value="#6452DA"/>
+                <Setter TargetName="Dot" Property="Fill" Value="#6452DA"/>
+                <Setter Property="Foreground" Value="#4C3DC7"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="21,10"/>
+      <Setter Property="Background" Value="#6152DF"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.85"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.43"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Margin="22,20,22,18">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <StackPanel Margin="0,0,0,16">
+      <TextBlock Name="Heading" FontWeight="Bold" FontSize="21"/>
+      <TextBlock Name="Details" Margin="0,7,0,0" Foreground="#646C85" TextWrapping="Wrap"/>
+    </StackPanel>
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Name="Cards"/>
+    </ScrollViewer>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+      <Button Background="#E7E7F4" Foreground="#404764" Content="取消" IsCancel="True" Margin="0,0,10,0"/>
+      <Button Name="Confirm" IsDefault="True" IsEnabled="False" Content="复制合并结果"/>
+    </StackPanel>
+  </Grid>
+</Window>

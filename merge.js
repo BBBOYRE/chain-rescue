@@ -60,7 +60,7 @@ const ChainRescue = (() => {
       const entries = version.entries.map(text => {
         const name = nameOf(text);
         const value = normalize(text);
-        const match = groups.get(name)?.find(group =>
+        const match = (groups.get(name) || []).find(group =>
           !used.has(group) && group.options.some(option => option.value === value)
         );
         if (match) used.add(match);

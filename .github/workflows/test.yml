@@ -14,3 +14,14 @@ jobs:
         with:
           node-version: 24
       - run: node --test
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: .\windows\build.ps1 -Test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChainRescue-Windows-x64
+          path: dist/ChainRescue.exe
+          if-no-files-found: error
