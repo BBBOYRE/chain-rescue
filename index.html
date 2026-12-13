@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6356e7">
+  <title>接龙急救站 · ChainRescue</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="icons.js" defer></script>
+  <script src="merge.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar-content">
+      <div class="brand">
+        <span class="brand-mark"><i data-icon="Link2"></i></span>
+        接龙急救站 <span class="brand-en">ChainRescue</span>
+      </div>
+      <div class="tools">
+        <span class="privacy"><i data-icon="ShieldCheck"></i>数据仅在本地处理</span>
+        <button class="quiet" id="help"><i data-icon="CircleHelp"></i>使用说明</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>合并接龙</h1>
+        <p>粘贴不同版本的群接龙，自动去重，找回遗漏的报名。</p>
+      </div>
+      <div class="actions">
+        <button class="secondary" id="sample"><i data-icon="WandSparkles"></i>试用示例</button>
+        <button class="secondary" id="clear"><i data-icon="Trash2"></i>清空全部</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <section class="panel sources" aria-labelledby="source-title">
+        <div class="panel-heading">
+          <h2 id="source-title"><i data-icon="Layers"></i>接龙原文</h2>
+          <button class="accent" id="add"><i data-icon="Plus"></i>添加版本</button>
+        </div>
+        <div id="versions"></div>
+      </section>
+      <span class="flow"><i data-icon="ArrowRight"></i></span>
+      <section class="panel output" aria-labelledby="result-title">
+        <div class="panel-heading">
+          <h2 id="result-title"><i data-icon="Merge"></i>合并结果</h2>
+          <button class="quiet" id="preview" hidden></button>
+        </div>
+        <div id="empty">
+          <div class="illustration" aria-hidden="true">
+            <div class="paper back"></div>
+            <div class="paper front"></div>
+            <span class="seal"><i data-icon="Check"></i></span>
+            <i class="star" data-icon="Sparkle"></i>
+            <i class="star" data-icon="Sparkle"></i>
+          </div>
+          <h3>等待接龙内容</h3>
+          <p>输入后，合并结果会实时显示在这里</p>
+        </div>
+        <div id="report" hidden>
+          <div id="summary" aria-live="polite"></div>
+          <div id="rows"></div>
+          <textarea id="text" readonly hidden aria-label="合并后的接龙文本"></textarea>
+        </div>
+        <div class="copy-bar">
+          <button id="copy" class="primary" disabled><i data-icon="Copy"></i>复制合并结果</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <template id="editor">
+    <div class="editor">
+      <div class="editor-bar">
+        <label class="tag"></label>
+        <span class="count"></span>
+        <button class="paste quiet"><i data-icon="ClipboardPaste"></i>粘贴</button>
+        <button class="remove quiet"><i data-icon="X"></i></button>
+      </div>
+      <textarea spellcheck="false" rows="6" autocomplete="off"></textarea>
+    </div>
+  </template>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2 id="guide-title">使用说明</h2>
+        <button class="quiet" aria-label="关闭"><i data-icon="X"></i></button>
+      </div>
+      <ol>
+        <li><strong>每个版本放一份接龙</strong>支持常见序号和每行一条的名单。有标题时请给报名条目编号。可用「添加版本」合并更多分支。</li>
+        <li><strong>核对来源与差异</strong>字母表示条目来自哪些版本。跨版本相同的内容只保留一次，按首次出现的顺序排列。请检查同名者和疑似取消的报名。</li>
+        <li><strong>选择要保留的内容</strong>同名条目有差异时可选一个版本、分别保留或移除。仅在某一版消失的报名会保留，确定要删除时请修改原文。</li>
+        <li><strong>预览并复制</strong>确认所有差异后即可复制回群。处理过程都在浏览器中完成，刷新或关闭前请保存结果。</li>
+      </ol>
+      <button class="primary">知道了</button>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-message"></p>
+      <div class="actions">
+        <button value="cancel" class="secondary" autofocus>取消</button>
+        <button value="ok" class="primary" id="proceed"></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
