@@ -2,9 +2,11 @@
 
 两个人同时在群里接龙，名单分成了两份。在电脑微信里逐份复制，按 **Ctrl + Alt + J** 合并，再按 **Ctrl + V** 粘贴回群。
 
+**[下载 Windows x64 免安装版](https://github.com/BBBOYRE/chain-rescue/releases/latest/download/ChainRescue.exe)** · [版本说明](https://github.com/BBBOYRE/chain-rescue/releases/latest)
+
 ## Windows 托盘版
 
-1. 在 Windows 10 或 11 x64 上双击 `ChainRescue.exe`，右下角托盘会出现紫色链环图标。右键选「试用示例」可以体验冲突处理。获取程序的方法见下方「构建与测试」。
+1. 在 Windows 10 或 11 x64 上双击 `ChainRescue.exe`，右下角托盘会出现紫色链环图标。右键选「试用示例」可以体验冲突处理。
 2. 在电脑微信里**依次复制**同一次活动的不同版本，每次留意「已暂存」提示。支持单独一行的 `#接龙` 标记，或者至少两行带序号的名单。每份最多 32,768 个字符，每批最多 20 份，原文完全相同的副本只计一次。
 3. 按 **Ctrl + Alt + J**，也可以双击托盘图标。没有冲突时直接复制结果。有差异时选定要保留的内容并点击「复制合并结果」。
 4. 在微信输入框按 **Ctrl + V**，核对后发送。合并成功后自动清空暂存。
