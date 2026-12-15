@@ -2,7 +2,7 @@
 
 两个人同时在群里接龙，名单分成了两份。在电脑微信里逐份复制，按 **Ctrl + Alt + J** 合并，再按 **Ctrl + V** 粘贴回群。
 
-**[下载 Windows x64 免安装版](https://github.com/BBBOYRE/chain-rescue/releases/latest/download/ChainRescue.exe)** · [版本说明](https://github.com/BBBOYRE/chain-rescue/releases/latest)
+**[下载 Windows x64 免安装版](https://github.com/SolutionSpaceLab/chain-rescue/releases/latest/download/ChainRescue.exe)** · [版本说明](https://github.com/SolutionSpaceLab/chain-rescue/releases/latest)
 
 ## Windows 托盘版
 
